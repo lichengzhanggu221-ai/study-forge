@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6558d3">
+  <meta name="description" content="教材の写真から問題を作成して、自分のペースで学習できるアプリです。">
+  <title>Study Forge — 学びをつくる</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" data-goto="home"><span class="brand-mark">S</span><span>study<span class="brand-accent">forge</span></span></a>
+      <p class="side-label">MENU</p>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <button class="nav active" data-page="home"><span>⌂</span> ホーム</button>
+        <button class="nav" data-page="create"><span>✦</span> 問題を作成</button>
+        <button class="nav" data-page="library"><span>▤</span> 問題集</button>
+      </nav>
+      <div class="sidebar-note"><span class="note-icon">✧</span><strong>小さく学んで、<br>大きく成長。</strong><p>自分だけの問題集で、毎日の学びを続けよう。</p></div>
+      <div class="side-footer">YOUR PERSONAL STUDY SPACE</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="topbar-kicker">YOUR LEARNING STUDIO</span><h1 id="pageTitle">おかえりなさい。</h1></div><div class="date-pill"><span class="status-dot"></span><span id="today"></span></div></header>
+
+      <section id="homePage" class="page">
+        <div class="welcome-card"><div class="welcome-copy"><span class="eyebrow light">今日も一歩ずつ</span><h2>学びを、あなたの<br>ペースで。</h2><p>教材の写真から問題を作って、楽しく復習しましょう。</p><button class="button button-white" data-goto="create">✦ 写真から問題を作る <span>→</span></button></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><span>✦</span><strong>今日の学び</strong><small>little by little</small></div><div class="art-star star-one">✳</div><div class="art-star star-two">✦</div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>学習の記録</h2></div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-icon violet">▤</span><div><span class="stat-label">問題集</span><strong id="deckCount">0</strong></div></article><article class="stat-card"><span class="stat-icon peach">✎</span><div><span class="stat-label">合計の問題</span><strong id="questionCount">0</strong></div></article><article class="stat-card"><span class="stat-icon mint">✓</span><div><span class="stat-label">覚えた問題</span><strong id="masteredCount">0</strong></div></article><article class="stat-card"><span class="stat-icon blue">◷</span><div><span class="stat-label">習得率</span><strong id="accuracy">—</strong></div></article></div>
+        <div class="section-heading recent-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>最近の問題集</h2></div><button class="text-button" data-goto="library">すべて見る →</button></div>
+        <div id="recentDecks" class="deck-grid"></div>
+      </section>
+
+      <section id="createPage" class="page" hidden>
+        <div class="intro-block"><span class="eyebrow">CREATE YOUR STUDY SET</span><h2>写真から、問題をつくろう。</h2><p>ノートや教科書の写真をアップロードすると、AIが復習問題を作成します。</p></div>
+        <div class="create-layout"><div class="panel upload-panel"><h3><span class="step-number">01</span> 教材の写真</h3><label id="dropzone" class="dropzone" for="imageInput"><input id="imageInput" type="file" accept="image/*" hidden><span class="upload-icon">↑</span><img id="preview" alt="アップロード画像のプレビュー" hidden><b>写真を選択、またはここにドロップ</b><small>PNG・JPG・WEBP / 10MBまで</small></label><div class="form-grid"><label>問題数<select id="count"><option value="3">3問</option><option value="5" selected>5問</option><option value="10">10問</option><option value="15">15問</option><option value="20">20問</option></select></label><label>難易度<select id="level"><option>やさしい</option><option selected>標準</option><option>難しい</option></select></label></div><label class="topic-label">重点テーマ <span>任意</span><input id="topic" type="text" placeholder="例：光合成、江戸時代"></label><button id="generate" class="button button-primary full-button">✦ AIで問題を生成する</button><p id="generateStatus" class="status-message" role="status" aria-live="polite"></p></div><aside class="tip-card"><span class="tip-spark">✧</span><span class="eyebrow">TIP</span><h3>きれいな写真が<br>よい問題のコツ。</h3><p>文字がはっきり読めるように、明るい場所で撮影しましょう。1ページずつ撮るのがおすすめです。</p><div class="tip-decoration">✳</div></aside></div>
+      </section>
+
+      <section id="libraryPage" class="page" hidden><div class="section-heading library-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>あなたの問題集</h2></div><button class="button button-primary" data-goto="create">＋ 問題集を作る</button></div><div id="allDecks" class="deck-grid"></div></section>
+
+      <section id="studyPage" class="page" hidden><div class="study-wrap"><div class="study-top"><div><span class="eyebrow">STUDY SESSION</span><h2 id="studyDeckName">問題集</h2></div><span id="studyProgress" class="progress-count"></span></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div><article class="flashcard"><span class="eyebrow">QUESTION</span><p id="cardQuestion" class="card-question"></p><div id="answerArea" class="answer-area" hidden><div class="answer-divider"></div><span class="eyebrow">ANSWER</span><p id="cardAnswer" class="card-answer"></p><p id="cardExplanation" class="card-explanation"></p></div><button id="showAnswer" class="button button-primary">答えを見る <span>↓</span></button><div id="gradeArea" class="grade-area" hidden><p>この問題を覚えましたか？</p><div><button class="button button-quiet" data-grade="unknown">まだ復習する</button><button class="button button-primary" data-grade="known">覚えた ✓</button></div></div><div class="card-nav"><button id="prevCard" class="text-button">← 前の問題</button><button id="nextCard" class="text-button">次の問題 →</button></div></article></div></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-backdrop" hidden><section class="review-modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle"><div class="modal-header"><div><span class="eyebrow">REVIEW YOUR QUESTIONS</span><h2 id="reviewTitle">問題を確認する</h2></div><button id="closeModal" class="close-button" aria-label="閉じる">×</button></div><label class="deck-name-label">問題集の名前<input id="deckName" type="text" placeholder="例：理科・植物のつくり"></label><div id="reviewList" class="review-list"></div><button id="saveDeck" class="button button-primary full-button">問題集を保存する</button></section></div>
+</body>
+</html>
